@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.7 · 2026-12-06
+
+### Added
+- **Finalize from the attendance screen.** On the AV computer a Finalize button sits at the bottom of the attendance screen; it opens the AV desk and finalizes there. Once finalized it reads Go to AV desk. Phones don't see it.
 
 ### Changed
 - **Bigger labels on the video, for a 65-inch TV.** Every label (KINGDOM HALL, ZOOM, TOTAL ATTENDANCE, VISITORS, CLEANERS), the lines under the numbers, the chips on the total slide, the intro's congregation and date, and the footer are 30% larger. The design and the numbers are unchanged.
