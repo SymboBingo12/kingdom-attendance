@@ -72,7 +72,16 @@
     });
   }
 
+  const finalize = async (ctx) => { if (ctx.state.cleaners) askCleaners(ctx.layer, ctx, 'finalize'); else await ctx.act('/api/finalize'); };
+  let finalizeOnOpen = false;
+
   views.desk = {
+    // Finalize pressed on another screen: open the desk first, so its waiting, "Ready" and cleaners sheets show there.
+    finalizeFromElsewhere(ctx) {
+      finalizeOnOpen = true;
+      ctx.go('desk');
+    },
+
     render({ state, ctx }) {
       const m = state.meeting;
       const mem = ctx.memory('desk');
@@ -113,6 +122,10 @@
         else ctx.layer.innerHTML = '';
         mem.lastStatus = s;
       }
+      if (finalizeOnOpen) {
+        finalizeOnOpen = false;
+        if (!state.meeting.finalized) finalize(ctx);
+      }
     },
 
     async onClick(b, ctx) {
@@ -120,7 +133,7 @@
       if (b.dataset.type) { await ctx.act('/api/type', { type: b.dataset.type }); return; }
       const a = b.dataset.act;
       if (a === 'connect') { const c = mem.connect || await ctx.api.get('/api/connect'); mem.connect = c; UI.connectSheet(ctx.layer, c); }
-      else if (a === 'finalize') { if (ctx.state.cleaners) askCleaners(ctx.layer, ctx, 'finalize'); else await ctx.act('/api/finalize'); }
+      else if (a === 'finalize') await finalize(ctx);
       else if (a === 'unlock') await ctx.act('/api/unlock');
       else if (a === 'rerender') { if (ctx.state.cleaners) askCleaners(ctx.layer, ctx, 'rerender'); else await ctx.act('/api/rerender'); }
       else if (a === 'new') {

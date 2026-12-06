@@ -20,6 +20,14 @@
 
   const finalBanner = () => UI.banner('warn', 'lock', 'Already finalized', 'A change here updates the record. The AV desk then updates the video.');
 
+  // The AV computer can finalize from here and lands on the AV desk. Phones can't finalize, so they don't get it.
+  function finishButton(state, ctx) {
+    if (!(ctx.who && ctx.who.local)) return '';
+    return state.meeting.finalized
+      ? '<button class="st-btn st-btn--secondary st-btn--main st-btn--block" data-go="desk">Go to AV desk</button>'
+      : '<button class="st-btn st-btn--primary st-btn--main st-btn--block" data-finish>Finalize</button>';
+  }
+
   function names(state, ctx) {
     const mem = ctx.memory('mark');
     const m = state.meeting;
@@ -52,7 +60,7 @@
         <input class="search" type="search" id="q" placeholder="Search a name" value="${UI.esc(mem.q || '')}" aria-label="Search a name" autocomplete="off">
         <div class="chips" role="group" aria-label="Show">${chips}</div>
       </div>
-      <div class="list">${html}</div>`;
+      <div class="list">${html}<div class="finish">${finishButton(state, ctx)}</div></div>`;
   }
 
   function columns(state, ctx) {
@@ -71,6 +79,7 @@
           <p class="st-card__hint">The Zoom host adds up the "(n)" names and types the total.</p>
           <div class="zstep"><button data-zoom="-1" aria-label="One fewer on Zoom" ${lock}>−</button><input id="zoomIn" data-live type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${m.zoom}" aria-label="Zoom total" ${lock}><button class="plus" data-zoom="1" aria-label="One more on Zoom" ${lock}>+</button></div>
         </div>
+        ${finishButton(state, ctx)}
       </div>`;
   }
 
@@ -136,6 +145,7 @@
       const m = state.meeting;
       const mem = ctx.memory('mark');
       if (b.dataset.f) { mem.filter = b.dataset.f; ctx.redraw(); return; }
+      if (b.hasAttribute('data-finish')) { window.AppViews.desk.finalizeFromElsewhere(ctx); return; }
       const tapId = ctx.newTapId();
       if (b.dataset.mark) {
         const x = m.marks[b.dataset.id];
