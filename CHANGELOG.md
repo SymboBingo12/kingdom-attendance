@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Bigger labels on the video, for a 65-inch TV.** Every label (KINGDOM HALL, ZOOM, TOTAL ATTENDANCE, VISITORS, CLEANERS), the lines under the numbers, the chips on the total slide, the intro's congregation and date, and the footer are 30% larger. The design and the numbers are unchanged.
+
 ## 0.5.6 · 2026-11-08
 
 ### Added
